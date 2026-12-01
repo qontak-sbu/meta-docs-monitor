@@ -83,7 +83,7 @@ As of October 1, 2026 – Meta has 47 markets on its rate card. 39 of these repr
 
 ## What Meta charges for messages &#123;#what-meta-charges-for-messages&#125;
 
-Meta publishes rates for transparency, across all 5 categories x 47 markets. See our [rate cards and volume tiers](#rate-cards-and-volume-tiers).
+Meta publishes rates for transparency, across all 5 categories x 47 pricing regions. See our [rate cards and volume tiers](#rate-cards-and-volume-tiers).
 
 ### Rate cards and volume tiers &#123;#rate-cards-and-volume-tiers&#125;
 
@@ -107,6 +107,39 @@ Rate cards below reflect our current rates and volume tiers, effective October 1
 | PEN | April 1, 2026 | PEN list rates | PEN volume tiers | PEN rates and volume tiers |
 | SAR | April 1, 2026 | SAR list rates | SAR volume tiers | SAR rates and volume tiers |
 | SGD | April 1, 2026 | SGD list rates | SGD volume tiers | SGD rates and volume tiers |
+
+### Future updates to pricing and rates &#123;#future-updates&#125;
+
+#### Rate cards effective January 1, 2027
+
+Effective January 1, 2027, at 12am by WhatsApp Business Account timezone – The rate updates below apply. This encompasses updates to marketing, utility, authentication and service messages.
+
+- To account for currency fluctuation so rate cards in different currencies reflect consistent FX rates across all markets - USD, INR and IDR rate cards will be updated as follows:
+  - USD rate card: Rates decrease for messages to India and Indonesia.
+  - INR rate card: _No change_ to rates for messages to India in INR. For messages to all other markets, rates increase.
+  - IDR rate card: _No change_ to rates for messages to Indonesia in IDR. For messages to India, marketing rates decrease and other message categories&#039; rates increase. For messages to all other markets, rates increase. 
+- Colombia: Higher utility, authentication and service rates
+
+**Warning:** Rates effective January 1, 2027 at 12am by Messaging account timezone are reflected below. These rate cards reflect **future** rates and volume tiers.
+
+| Currency | **List rates and volume tiers** (.xlsx) |
+| --- | --- |
+| USD | USD rates effective Jan. 1, 2027 |
+| AED | AED rates effective Jan. 1, 2027 |
+| ARS | ARS rates effective Jan. 1, 2027 |
+| AUD | AUD rates effective Jan. 1, 2027 |
+| BRL | BRL rates effective Jan. 1, 2027 |
+| CLP | CLP rates effective Jan. 1, 2027 |
+| COP | COP rates effective Jan. 1, 2027 |
+| EUR | EUR rates effective Jan. 1, 2027 |
+| GBP | GBP rates effective Jan. 1, 2027 |
+| IDR | IDR rates effective Jan. 1, 2027 |
+| INR | INR rates effective Jan. 1, 2027 |
+| MXN | MXN rates effective Jan. 1, 2027 |
+| MYR | MYR rates effective Jan. 1, 2027 |
+| PEN | PEN rates effective Jan. 1, 2027 |
+| SAR | SAR rates effective Jan. 1, 2027 |
+| SGD | SGD rates effective Jan. 1, 2027 |
 
 ### Currencies &#123;#currencies&#125;
 
