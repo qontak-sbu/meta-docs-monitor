@@ -1,6 +1,6 @@
 {
-  "run_utc": "2026-12-01 22:45",
-  "run_wib": "2026-12-02 05:45",
+  "run_utc": "2026-12-02 00:45",
+  "run_wib": "2026-12-02 07:45",
   "baseline": false,
   "rules": [
     "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
@@ -16,7 +16,7 @@
   },
   "pages_checked": 8,
   "pages_failed": 0,
-  "pages_changed": 1,
+  "pages_changed": 0,
   "pages_new": 0,
   "removed_pages": [],
   "pages": [
@@ -32,8 +32,8 @@
       "sha256": "237be0b2d2efa75ace5ae99e538baa182d2bc56cbd3a4477d85c581aa8ea7aba",
       "sections": 59,
       "updated_date": null,
-      "changed": true,
-      "previous_chars": 60698,
+      "changed": false,
+      "previous_chars": 62592,
       "previous_updated_date": null
     },
     {
