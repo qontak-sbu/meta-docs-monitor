@@ -735,10 +735,12 @@ For organizations Meta has identified as eligible, this policy will apply as of 
 
 #### Understand if you are eligible &#123;#understand-if-you-are-eligible&#125;
 
-There are two ways for Solution Providers and businesses to understand eligibility for this policy:
+Solution Providers and businesses can understand eligibility for this policy in these ways:
 
 - As of October 12, 2026, via webhooks. Ingest the `paid_exempt` value of the new `subtype` field to build a view of which Messaging accounts are eligible.
-- As of October 23, 2026, via the `service_pricing_policy` field. This scales better: you can query any or all of the Messaging accounts you manage, and Meta confirms which are eligible.
+- As of October 23, 2026, via the `service_pricing_policy` field. This scales better: you can query any or all of the Messaging accounts you manage, and Meta confirms which are eligible. As of December 2, 2026, this field is deprecated: use `service_pricing_policy_info` instead.
+- As of December 2, 2026, via the `service_pricing_policy_info` field, which replaces `service_pricing_policy`. It also tells you when the policy started applying to a Messaging account and when it is scheduled to end.
+- As of December 2, 2026, via `account_update` webhooks. Meta sends one when a Messaging account becomes eligible, when its eligibility is scheduled to end, and when a scheduled end is cancelled.
 
 **New `subtype` field in webhooks**
 
@@ -762,7 +764,9 @@ Example pricing object in a [status messages webhook](https://developers.faceboo
 - `subtype` is `paid_exempt` when the service message is free because the organization is eligible for this policy.
 - `subtype` is `free_tier` when the service message is free because it was delivered within the business phone number&#039;s monthly free tier. It does not indicate eligibility.
 
-**New `service_pricing_policy` field on accounts**
+**`service_pricing_policy` field on accounts (deprecated)**
+
+The `service_pricing_policy` field is deprecated. Use the `service_pricing_policy_info` field described below instead: its `policy` value is the same, and it also tells you when the policy started applying and when it is scheduled to end.
 
 To check whether a Messaging account is eligible:
 
@@ -780,7 +784,71 @@ GET /&lt;BUSINESS_PORTFOLIO_ID&gt;/client_whatsapp_business_accounts?fields=id,n
 Based on the results, you can understand which Messaging accounts are eligible:
 
 - **Eligible** if `service_pricing_policy` is `PAID_EXEMPT`. Service messages from this Messaging account are free under this policy.
-- **Not eligible** if `service_pricing_policy` is `REGULAR`. These Messaging accounts would be charged at [published rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#what-meta-charges-for-messages) for service messages as of October 1, 2026, and still benefit from the [free monthly tier of service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-tier-of-monthly-service-messages).
+- **Not eligible** if `service_pricing_policy` is `REGULAR`. These Messaging accounts are charged at [published rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#what-meta-charges-for-messages) for service messages, and still benefit from the [free monthly tier of service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-tier-of-monthly-service-messages).
+
+**New `service_pricing_policy_info` field on accounts**
+
+The `service_pricing_policy_info` field returns the policy that applies to a Messaging account now, when it started applying, and when it is scheduled to end. Request it for a single Messaging account, or for the Messaging accounts your business portfolio owns or manages on behalf of your clients:
+
+```html
+GET /&lt;WHATSAPP_BUSINESS_ACCOUNT_ID&gt;?fields=id,name,service_pricing_policy_info
+GET /&lt;BUSINESS_PORTFOLIO_ID&gt;/owned_whatsapp_business_accounts?fields=id,name,service_pricing_policy_info
+GET /&lt;BUSINESS_PORTFOLIO_ID&gt;/client_whatsapp_business_accounts?fields=id,name,service_pricing_policy_info
+```
+
+Example value for an eligible Messaging account whose eligibility is scheduled to end:
+
+```json
+&#123;
+  &quot;service_pricing_policy_info&quot;: &#123;
+    &quot;policy&quot;: &quot;PAID_EXEMPT&quot;,
+    &quot;start_time&quot;: 1796279400,
+    &quot;end_time&quot;: 1803888000
+  &#125;
+&#125;
+```
+
+- `policy` is `PAID_EXEMPT` if the Messaging account is eligible: service messages from it are free under this policy. It is `REGULAR` if the Messaging account isn&#039;t eligible: service messages from it are charged at [published rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#what-meta-charges-for-messages), and it still benefits from the [free monthly tier of service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-tier-of-monthly-service-messages).
+- `start_time` is the Unix timestamp when `policy` started applying to the Messaging account. It is omitted when Meta has no start time for the account, for example, for Messaging accounts that were already eligible before December 2, 2026.
+- `end_time` is the Unix timestamp when `policy` stops applying. For an eligible Messaging account, service messages are charged at published rates from this time. It is omitted when no end is scheduled.
+
+`end_time` for an eligible Messaging account is always 12am by Messaging account timezone on the first day of a month. When Meta determines that a Messaging account is no longer eligible, it schedules the end on the first such day that is at least 30 days away, so the policy continues to apply for at least 30 days. For example, an end that Meta schedules on December 2, 2026 is February 1, 2027, because January 1, 2027 is less than 30 days away. `end_time` and the `account_update` webhook give the exact time.
+
+**New `account_update` webhook for changes in eligibility**
+
+Meta sends an [`account_update`](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update#service-pricing-policy-update) webhook with `event` set to `SERVICE_PRICING_POLICY_UPDATE` when the policy that applies to a Messaging account changes or is scheduled to change:
+
+- **A Messaging account becomes eligible**: `policy` is `PAID_EXEMPT`, and `effective_time` is when the policy starts applying.
+- **A Messaging account&#039;s eligibility is scheduled to end**: `policy` is `REGULAR`, and `effective_time` is when service messages start being charged at published rates, at least 30 days after the webhook.
+- **A scheduled end is cancelled because the Messaging account is eligible again**: `policy` is `PAID_EXEMPT`, and `effective_time` is when Meta sent the webhook.
+
+Meta sends one webhook per change, and none when a scheduled end takes effect. To know when a scheduled end takes effect, use `effective_time` from the earlier webhook, or `end_time` from the `service_pricing_policy_info` field. If a delivery fails, Meta [retries it](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview#webhook-delivery-failure), so you can receive the same webhook more than once.
+
+Example webhook for a Messaging account whose eligibility is scheduled to end:
+
+```json
+&#123;
+  &quot;object&quot;: &quot;whatsapp_business_account&quot;,
+  &quot;entry&quot;: [
+    &#123;
+      &quot;id&quot;: &quot;&lt;WHATSAPP_BUSINESS_ACCOUNT_ID&gt;&quot;,
+      &quot;time&quot;: 1796276520,
+      &quot;changes&quot;: [
+        &#123;
+          &quot;value&quot;: &#123;
+            &quot;event&quot;: &quot;SERVICE_PRICING_POLICY_UPDATE&quot;,
+            &quot;service_pricing_policy_info&quot;: &#123;
+              &quot;policy&quot;: &quot;REGULAR&quot;,
+              &quot;effective_time&quot;: 1801468800
+            &#125;
+          &#125;,
+          &quot;field&quot;: &quot;account_update&quot;
+        &#125;
+      ]
+    &#125;
+  ]
+&#125;
+```
 
 #### Request a review of eligibility &#123;#request-a-review-of-eligibility&#125;
 
