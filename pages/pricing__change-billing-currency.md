@@ -11,7 +11,9 @@ Use this API when you need to:
 - **Change currency**: Clone an existing Messaging account into a new Messaging account with a different currency, migrating templates and the Flows they use. This can make it easier for you to opt-in to be charged in a [newly-available currency](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#updates-to-rate-cards), like Mexican pesos (available as of January 1, 2026).
 - **Change payment method**: Move a Messaging account from one payment method to another while preserving assets.
 
-Under the new account model, a business can hold a separate Messaging account per billing currency on a single business phone number. When the access token you are sending with has messaging access to more than one Messaging account on a phone number, include `messaging_account_id` on your Messages API calls to name the Messaging account to bill. See [Managing messaging accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/).
+Under the new account model, a business can hold a separate Messaging account per billing currency on a single business phone number. When the access token you are sending with has messaging access to more than one Messaging account linked to a phone number, include `messaging_account_id` on your Messages API calls to name the Messaging account to bill. See [Managing messaging accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/).
+
+A full currency migration replaces the old Messaging account rather than keeping both accounts linked. It does not itself require `messaging_account_id`. If you already include this parameter, use the old Messaging account ID until migration completes, then switch to the new ID.
 
 ## Before you begin
 
@@ -29,7 +31,7 @@ Under the new account model, a business can hold a separate Messaging account pe
 | API Call | What is migrated | What is not migrated | Result | Can the Messaging account be used to send messages? |
 | --- | --- | --- | --- | --- |
 | First call (Initiate) | - Templates (all statuses: Approved, Pending, Disabled, Rejected, Under Review)&lt;br&gt;- Flows, **only** if used by a migrated template (Flow button)&lt;br&gt;- App installation&lt;br&gt;- Users/permissions | - Templates with outdated formats&lt;br&gt;- Flows not used by any template&lt;br&gt;- Insights/analytics | New Messaging account in selected currency, with assets migrated | Not yet – it is not the billing account |
-| Second call (Complete) | Billing | Historical insights (remain on the old Messaging account) | The new Messaging account is the billing account for the business phone numbers on the WhatsApp account hierarchy | Yes |
+| Second call (Complete) | Billing; catch-up copy of templates and the Flows they use (may finish after the response) | Historical insights (remain on the old Messaging account) | The new Messaging account is the billing account for the business phone numbers on the WhatsApp account hierarchy | Yes |
 
 | Insights | Before Migration | After Migration |
 | --- | --- | --- |
@@ -43,7 +45,7 @@ Under the new account model, a business can hold a separate Messaging account pe
 
 During migration, note the following behavior:
 
-- New templates created on the old Messaging account after the migration begins will not be cloned to the new Messaging account.
+- Completing the migration starts another asynchronous copy pass for templates and the Flows they use, including eligible templates created since initiation. This pass may finish after the completion response. Avoid template changes between destination validation and cutover, and verify required templates and Flows before sending from the new Messaging account.
 - Template status and category are locked during the migration process. Once migration is complete, both can change again.
 
 ### Prerequisites
@@ -52,11 +54,15 @@ Before initiating a migration, ensure the following:
 
 - You have admin access to the source Messaging account.
 - You have a valid access token with `whatsapp_business_management` and `whatsapp_business_messaging` permissions. No additional Business Portfolio Admin permissions or business approvals are required.
-- If your migration requires Line of Credit billing, have your Line of Credit (also called a CreditLine) identifier ready to provide during the [Complete migration](#complete-migration) step. Lines of Credit are always denominated in USD, so you do not need one in the target currency.
+- If your migration requires Line of Credit billing, provide the credit-line identifier as `extended_credit_id` in the [initiate migration](#initiate-migration) request. Verify that it is attached to the destination before completing migration. Lines of Credit are always denominated in USD, so you do not need one in the target currency.
 
 ## Initiate migration
 
 Use the POST /&lt;WHATSAPP_BUSINESS_ACCOUNT_ID&gt;/`set_payment_method_migration_intent` endpoint to initiate the migration process. This validates the source Messaging account, creates a cloned Messaging account, and begins migrating assets such as templates and the Flows they use.
+
+Use the source Messaging account ID, which is the legacy WABA ID, not the WhatsApp account ID. Save the returned `migration_id` to check progress and complete migration.
+
+The new Messaging account is not linked to your existing WhatsApp account hierarchy until completion. Continue sending through the old account. Creating the clone does not introduce another linked Messaging account on the phone number.
 
 **Request syntax**
 
@@ -67,20 +73,22 @@ curl -X POST &quot;https://graph.facebook.com/&lt;API_VERSION&gt;/&lt;WHATSAPP_B
 -d &#039;
 &#123;
   &quot;currency&quot;: &quot;&lt;CURRENCY&gt;&quot;,
-
-  &lt;!-- Optional --&gt;
   &quot;extended_credit_id&quot;: &quot;&lt;EXTENDED_CREDIT_ID&gt;&quot;
 &#125;&#039;
 ```
+
+`extended_credit_id` is optional. Include it only when migrating to Line of Credit billing; omit it for credit card billing.
 
 **Response syntax**
 
 ```json
 &#123;
-  &quot;migration_id&quot;: &quot;&lt;MIGRATION_ID&gt;&quot;,
-  &quot;migration_status&quot;: &quot;&lt;MIGRATION_STATUS&gt;&quot;
+  &quot;migration_id&quot;: 112233445566778,
+  &quot;status&quot;: &quot;&lt;MIGRATION_STATUS&gt;&quot;
 &#125;
 ```
+
+The initiate and complete POST endpoints return `migration_id` as a JSON number. The check migration status GET endpoint returns the same identifier in `id` as a string of digits, so the example responses use different JSON types.
 
 ### Request parameters
 
@@ -108,8 +116,8 @@ curl &#039;https://graph.facebook.com/v23.0/123456789012345/set_payment_method_m
 
 ```json
 &#123;
-  &quot;migration_id&quot;: &quot;mig_01HZYK3ABCDEF4567890&quot;,
-  &quot;migration_status&quot;: &quot;INITIATED&quot;
+  &quot;migration_id&quot;: 112233445566778,
+  &quot;status&quot;: &quot;INITIATED&quot;
 &#125;
 ```
 
@@ -128,12 +136,12 @@ curl &#039;https://graph.facebook.com/&lt;API_VERSION&gt;/&lt;MIGRATION_ID&gt;&#
 
 | Placeholder | Description | Example Value |
 | --- | --- | --- |
-| `&lt;MIGRATION_ID&gt;`&lt;br&gt;&lt;br&gt;_String_ | **Required.**&lt;br&gt;&lt;br&gt;The `migration_id` returned by the initiate migration endpoint. | `mig_01HZYK3ABCDEF4567890` |
+| `&lt;MIGRATION_ID&gt;`&lt;br&gt;&lt;br&gt;_String_ | **Required.**&lt;br&gt;&lt;br&gt;The `migration_id` returned by the initiate migration endpoint. | `112233445566778` |
 
 ### Example request
 
 ```curl
-curl &#039;https://graph.facebook.com/v23.0/mig_01HZYK3ABCDEF4567890&#039; \
+curl &#039;https://graph.facebook.com/v23.0/112233445566778&#039; \
 -H &#039;Authorization: Bearer EAABsbCS1iHgBA...&#039;
 ```
 
@@ -149,7 +157,7 @@ curl &#039;https://graph.facebook.com/v23.0/mig_01HZYK3ABCDEF4567890&#039; \
     &quot;timezone_id&quot;: &quot;1&quot;,
     &quot;message_template_namespace&quot;: &quot;1234abcd_namespace&quot;
   &#125;,
-  &quot;id&quot;: &quot;mig_01HZYK3ABCDEF4567890&quot;
+  &quot;id&quot;: &quot;112233445566778&quot;
 &#125;
 ```
 
@@ -166,7 +174,7 @@ Once you have verified these items, proceed to [Complete migration](#complete-mi
 
 ## Complete migration
 
-Once the migration status reaches `READY_TO_COMPLETE`, call the resume migration endpoint as the final step. This switches billing for your existing phone numbers from the old Messaging account to the new one. The numbers themselves do not move.
+Once the migration status reaches `READY_TO_COMPLETE`, call the resume migration endpoint as the final step. On successful completion, it links the new Messaging account to the existing WhatsApp account hierarchy and unlinks the old Messaging account. Billing switches to the new account. The WhatsApp account hierarchy and phone-number IDs do not change.
 
 ### Prerequisites
 
@@ -174,7 +182,7 @@ Before completing the migration:
 
 - Verify that the migration status is `READY_TO_COMPLETE` by [checking the migration status](#check-migration-status).
 - The new currency in the input is not the same as the existing currency on the Messaging account.
-- If your migration requires Line of Credit billing, have your `CreditLine` identifier ready to attach.
+- Verify that the destination has a payment method attached before you call `resume_migration`. This endpoint does not accept `extended_credit_id`; supply it when [initiating migration](#initiate-migration).
 
 After this step completes:
 
@@ -193,17 +201,16 @@ curl -X POST &quot;https://graph.facebook.com/&lt;API_VERSION&gt;/&lt;MIGRATION_
 
 ```json
 &#123;
-  &quot;status&quot;: &quot;&lt;STATUS&gt;&quot;,
-  &quot;destination_waba&quot;: &#123;
-    &quot;id&quot;: &quot;&lt;CLONED_WABA_ID&gt;&quot;,
-    &quot;name&quot;: &quot;&lt;CLONED_WABA_NAME&gt;&quot;,
-    &quot;currency&quot;: &quot;&lt;NEW_CURRENCY&gt;&quot;,
-    &quot;timezone_id&quot;: &quot;&lt;CLONED_WABA_TIMEZONE&gt;&quot;,
-    &quot;message_template_namespace&quot;: &quot;&lt;NAMESPACE_FOR_TEMPLATES&gt;&quot;
-  &#125;,
-  &quot;id&quot;: &quot;&lt;MIGRATION_ID&gt;&quot;
+  &quot;migration_id&quot;: 112233445566778,
+  &quot;waba_id&quot;: 123456789012345,
+  &quot;cloned_waba_id&quot;: 998877665544332,
+  &quot;status&quot;: &quot;COMPLETED&quot;
 &#125;
 ```
+
+The `migration_id` identifies this migration. The `waba_id` is the source account ID, and `cloned_waba_id` is the destination account ID. A completion response can return HTTP 200 with `status` set to `FAILED_TO_COMPLETE`, so check `status` rather than the HTTP status code alone. Only `COMPLETED` confirms that the migration completed. If `status` is `FAILED_TO_COMPLETE`, the `failure_reasons` map identifies the failed validators; resolve those failures before retrying `resume_migration`.
+
+These WABA field names are unchanged under the new account model and refer to Messaging accounts, not WhatsApp accounts. After successful completion, use `cloned_waba_id` for account-level operations on the new Messaging account. If your sends include `messaging_account_id`, replace the source ID with this destination ID. Keep using the same phone-number IDs.
 
 ## Verify migration
 
