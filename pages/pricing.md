@@ -145,6 +145,7 @@ Effective January 1, 2027, at 12am by WhatsApp Business Account timezone – The
 
 As of July 1, 2026 – Meta has 16 currencies enabled on the WhatsApp Business Platform, after having introduced +10 currencies in 2026, as outlined in the table above. Currency selection is part of the Messaging account creation process; once selected, a currency cannot be changed. Businesses can leverage our [Currency Migration APIs](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency) to more easily choose a different currency.
 
+
 ### Comparing Meta Business Agent to service messages &#123;#comparing-meta-business-agent-to-service-messages&#125;
 
 Below is a side-by-side comparison of the expected cost to send 10,000 AI-powered messages in response to users in Brazil via high-complexity AI models vs. Meta Business Agent. Estimates for 3rd-party AI solutions are based on publicly-available information and benchmarks.
@@ -217,6 +218,7 @@ Like customer service windows, a free entry point window is tracked for the busi
 - The Messaging account that funded the Click to WhatsApp ad does not get exclusive use of the window.
 - If a different Messaging account responds to the WhatsApp user than the one that funded the ad, messages are still free while the window is open.
 
+
 ### Free tier of monthly service messages &#123;#free-tier-of-monthly-service-messages&#125;
 
 **Warning:** This only applies to service messages, as of 12am by Messaging account timezone on October 1, 2026.
@@ -226,6 +228,7 @@ As Meta resumes charging for service messages, Meta provides every business phon
 - Each business phone number has one free tier of 1,000 delivered service messages per month. Meta charges as of the 1,001st service message per month, after the free tier has been used.
 - Unused service messages in the free tier do not roll over to the next month. The free tier resets monthly for each business phone number (for example, 1,000 for October with no roll-over; 1,000 for November with no roll-over). This reset happens at 12am by Messaging account timezone.
 - If businesses do not have a payment method for their Messaging account(s), Meta will deliver service messages within the free tier but _not_ deliver them after the free tier has been used. To ensure continuity of service messages as of October 1, 2026, please ensure you have a payment method in [Billing Hub](https://business.facebook.com/latest/billing_hub/).
+
 
 Status [messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status) webhooks for service messages delivered within the free tier include a `subtype` field set to `free_tier` in the pricing object.
 
@@ -306,6 +309,7 @@ Below are several examples to highlight how the tiers work and what is charged i
     - Provider 1: List rate for A messages, then Tier Rate 1 from A+1 to B, and Tier Rate 2 for B+1 to C.
     - Provider 2: Tier Rate 2 across all of their messages.
 
+
 #### Tiering webhooks &#123;#tiering-webhooks&#125;
 
 Starting October 1, 2025, an [`account_update`](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhook with `event` set to `VOLUME_BASED_PRICING_TIER_UPDATE` will be triggered when your Messaging account reaches a new volume tier, in any market, in a given month. This complements our [`pricing_analytics`](https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics#pricing-analytics) endpoint, which will continue to provide intra-month tiering progress and tiering information for delivered messages.
@@ -344,6 +348,7 @@ Example webhook:
 - `tier` tells you the new volume tier&#039;s lower and upper bounds.
 - `effective_month` tells you the month in which your new volume tier rate is in effect.
 - `region` tells you the WhatsApp user country/region for which your new volume tier rate applies.
+
 
 Note it’s possible for multiple [`account_update`](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhooks to be triggered that describe the same tier switch event. In these cases, use the webhook with the smaller `tier_update_time` Unix timestamp as the official webhook.
 
@@ -533,6 +538,7 @@ This section outlines ongoing pricing or billing updates for the WhatsApp Busine
 - Per-message rates in BRL are published in our [rate cards and volume tiers](#rate-cards-and-volume-tiers). Charges from any BRL Messaging account will be invoiced in BRL by Meta&#039;s local entity in Brazil, Facebook Brasil.
 - As a reminder, eligible customers must ensure all Messaging accounts in their business portfolio are migrated to BRL **by June 30, 2027** to avoid disruptions, since as of July 1, 2027 Meta will no longer deliver the messages of non-BRL Messaging accounts of eligible customers. To make this migration process easier and faster, use the [Currency Migration API](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency), which is available as of June 1, 2026.
 
+
 #### Billing localization for India &#123;#billing-localization-for-india&#125;
 
 - Billing localization launched on January 1, 2026 for Solution Providers and directly-integrated businesses whose Sold-To country is India in [Billing Hub](https://business.facebook.com/billing_hub/legal_entities) (eligible customers). Learn more about [billing localization for India](https://www.facebook.com/business/help/2301408543603167).
@@ -617,6 +623,7 @@ These are higher than the utility and authentication rates in these markets, ali
 1 Per their [Primary Business Location](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates#primary-business-location), businesses may continue to be charged the authentication rate in one of these 18 markets
 
 2 Meta continues to provide a 30-day [eligibility notice](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates#eligibility-email) to all admins of newly-eligible Messaging account(s) before authentication-international charges begin. This provides time for businesses to set their Primary Business Location.
+
 
 #### Effective July 1, 2026 &#123;#effective-july-1-2026&#125;
 
