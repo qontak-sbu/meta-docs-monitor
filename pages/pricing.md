@@ -3,6 +3,8 @@
 
 **Warning:** This page encompasses pricing across Cloud API and the Marketing Messages API for WhatsApp, for the following message categories: Marketing, utility, authentication, service, and Meta Business Agent.
 
+**Calling is priced separately.** Meta doesn&#039;t charge for calls that WhatsApp users initiate. Meta charges for business-initiated calls based on call duration, the recipient&#039;s country calling code, and volume tier. Call permission request messages follow messaging pricing. See [Calling API pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing).
+
 **Warning:** This page reflects pricing updates that became effective as of October 1, 2026 by Messaging account timezone. Full detail on these updates is [below](#effective-october-1-2026).
 
 ## How Meta charges for messages &#123;#how-meta-charges-for-messages&#125;

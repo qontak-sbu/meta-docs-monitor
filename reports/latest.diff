@@ -1,0 +1,232 @@
+diff --git a/pages/pricing.md b/pages/pricing.md
+index cb5452c..002d59a 100644
+--- a/pages/pricing.md
++++ b/pages/pricing.md
+@@ -1,8 +1,10 @@
+ # Pricing on the WhatsApp Business Platform
+ 
+ 
+ **Warning:** This page encompasses pricing across Cloud API and the Marketing Messages API for WhatsApp, for the following message categories: Marketing, utility, authentication, service, and Meta Business Agent.
+ 
++**Calling is priced separately.** Meta doesn&#039;t charge for calls that WhatsApp users initiate. Meta charges for business-initiated calls based on call duration, the recipient&#039;s country calling code, and volume tier. Call permission request messages follow messaging pricing. See [Calling API pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing).
++
+ **Warning:** This page reflects pricing updates that became effective as of October 1, 2026 by Messaging account timezone. Full detail on these updates is [below](#effective-october-1-2026).
+ 
+ ## How Meta charges for messages &#123;#how-meta-charges-for-messages&#125;
+diff --git a/pages/pricing__change-billing-currency.md b/pages/pricing__change-billing-currency.md
+index 2ebc929..8489820 100644
+--- a/pages/pricing__change-billing-currency.md
++++ b/pages/pricing__change-billing-currency.md
+@@ -1,20 +1,21 @@
+ # Change billing currency via API
+ 
+ 
+-
+ The Currency Migration API allows you to change the billing currency or payment method by creating a new Messaging account on the same WhatsApp account hierarchy and automatically migrating your message templates, along with any Flows those templates use. Your business phone numbers are not migrated — they belong to the WhatsApp account hierarchy, which does not change.
+ 
+ &gt; **Important:** Only Flows used by your templates are migrated. Flows that are not used by any template are **not** migrated.
+ 
+ Use this API when you need to:
+ 
+ - **Change currency**: Clone an existing Messaging account into a new Messaging account with a different currency, migrating templates and the Flows they use. This can make it easier for you to opt-in to be charged in a [newly-available currency](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#updates-to-rate-cards), like Mexican pesos (available as of January 1, 2026).
+ - **Change payment method**: Move a Messaging account from one payment method to another while preserving assets.
+ 
++
+ Under the new account model, a business can hold a separate Messaging account per billing currency on a single business phone number. When the access token you are sending with has messaging access to more than one Messaging account linked to a phone number, include `messaging_account_id` on your Messages API calls to name the Messaging account to bill. See [Managing messaging accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/).
+ 
+ A full currency migration replaces the old Messaging account rather than keeping both accounts linked. It does not itself require `messaging_account_id`. If you already include this parameter, use the old Messaging account ID until migration completes, then switch to the new ID.
+ 
++
+ ## Before you begin
+ 
+ - The second call makes the new Messaging account the billing account and deprecates the old one. Plan for any operational timing requirements.
+diff --git a/pages/pricing__deprecated.md b/pages/pricing__deprecated.md
+index 0afc958..4da82c4 100644
+--- a/pages/pricing__deprecated.md
++++ b/pages/pricing__deprecated.md
+@@ -65,6 +65,7 @@ ## Billing attribution with multiple Messaging accounts
+ - Volume tiers are calculated at the business portfolio level across all Messaging accounts the portfolio owns, not per phone number.
+ - Solution Partners are charged only for messages sent through their own Messaging account. Messages sent by other partners on the same phone number do not appear on their invoice.
+ 
++
+ ## Pricing calendar
+ 
+ To better enable our customers to plan and prepare for pricing updates, the following pricing calendar applies for messaging and voice on the WhatsApp Business Platform:
+@@ -108,13 +109,14 @@ ### Rate cards and volume tiers
+ ### Updates to rate cards
+ 
+ **Warning:** Below are future updates to our rates. See our [rate cards](#rate-cards-and-volume-tiers) above for current rates. 
+ 
+ Rate cards effective October 1, 2026 - including service rates - are [**now published below**](#rate-cards-effective-october-1-2026) and will be moved to our ‘Rate cards and volume tiers’ section as of October 1, 2026.
+ 
+ Rate updates below apply as of 12am by Messaging account timezone and encompass:
+ 
++
+ 1. Quarterly [updates to rates](#updates-to-rates-effective-october-1-2026), for marketing, utility and authentication messages. 
+     - Additionally, as [announced May 27, 2026](#as-announced-may-27-2026) to provide not 1-month notice but 4-month notice: Moving 9 markets out of respective “Rest Of” pricing region (marked with * below) with a new authentication-international rate in each of the 9 newly-standalone markets.
+ 2. Charging for [service messages](#service-rates-effective-october-1-2026), with rates the same as those of utility and authentication, by market. 
+     - [**New**] Additionally, Meta will introduce a free monthly tier of 1,000 service messages per business phone number. 
+ 3. Charging for [utility messages in response to users](#utility-rates-effective-october-1-2026) (within the 24h customer service window), which have not been charged since July 1, 2025.
+@@ -319,21 +321,23 @@ ### Pricing updates effective August 1, 2026 and October 1, 2026
+ ### Billing localization for Brazil and India
+ 
+ **Brazil**
+ 
+ **Warning:** For Brazil, gradual roll-out began as planned on July 1, 2026. As of July 16, 2026, all eligible Solution Providers and directly-integrated businesses can create new Messaging accounts in BRL.
+ 
+ *Effective July 1, 2026, as of 9am PT* – Only Solution Providers and directly-integrated businesses whose Sold-To country is Brazil in [Billing Hub](https://business.facebook.com/billing_hub/legal_entities) (eligible customers) can create new Messaging accounts in BRL (Brazilian Reals). Learn more about billing localization for Brazil [here](https://www.facebook.com/business/help/4344414845795884).
+ 
+ Per-message rates in BRL are now published [below](#updates-to-rate-cards). Charges from any BRL Messaging account will be invoiced in BRL by Meta&#039;s local entity in Brazil, Facebook Brasil.
+ 
+ As a reminder, eligible customers must ensure all Messaging accounts in their business portfolio are migrated to BRL by June 30, 2027 to avoid disruptions, since as of July 1, 2027 Meta will no longer deliver the messages of non-BRL Messaging accounts of eligible customers. To make this migration process easier and faster, use the [Currency Migration API](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency), which is available as of June 1, 2026.
+ 
++
+ **India**
+ 
+ Billing localization launched on January 1, 2026 for Solution Providers and directly-integrated businesses whose Sold-To country is India in [Billing Hub](https://business.facebook.com/billing_hub/legal_entities) (eligible customers). Learn more [here](https://www.facebook.com/business/help/2301408543603167).
+ 
+ Eligible customers must ensure all Messaging accounts in their business portfolio are migrated to INR by December 31, 2026 to avoid disruptions, since as of January 1, 2027 Meta will no longer deliver the messages of non-INR Messaging accounts of eligible customers. To make this migration process easier and faster, use the [Currency Migration API](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency), which is available as of June 1, 2026.
+ 
++
+ ### Previous rate card updates
+ 
+ - Effective July 1, 2026 at 12am by Messaging account timezone, the rate updates below applied:
+@@ -377,6 +381,7 @@ ### Previous rate card updates
+ - Effective October 1, 2024 – Updated [marketing conversation rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rates) in India, Saudi Arabia, the United Arab Emirates, and the United Kingdom.
+ - Effective August 1, 2024 – Lowered [utility conversation rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rates).
+ 
++
+ ### Authentication-international rates
+ 
+ Specific countries have an authentication-international rate. Our rate cards reflect these rates. See [Authentication-International rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates) to learn about these rates and if they apply to you.
+@@ -409,78 +414,84 @@ ### Tiering accrual
+    - Utility templates delivered within a [free entry point window](#free-entry-point-windows).
+ - **Volume tiers will be determined solely by Meta** — All insights data is approximate due to small variations in data processing. Undue reliance should not be placed on insights data.
+ 
++
+ ### Key dynamics
+ 
+ - **Tiers are market–category specific** — Volume tiers are aligned to our rate cards and differ by market (e.g., Brazil or Rest of Latin America) and category (utility, authentication).
+ - **Rates are tier-specific** — When a business sends enough messages at a given market–category pair to reach the next tier, they unlock the rate of the next tier, specifically for messages in that tier. This rate applies across all of their Messaging accounts.
+ - **Tiers reset monthly** — At the start of the next month (12am Messaging account timezone), message count resets to 0 and businesses begin to accrue messages toward that month.
+ 
++
+ ### Volume tiers examples
+ 
+ The table below is illustrative and only highlights the dynamics of volume tiers. Please refer to our [rate cards](#rate-cards-and-volume-tiers) to see the rates charged.
+ 
+ Below are several examples to highlight how the tiers work and what is charged in a given month, for a given market–category. These examples refer to the illustrative table above:
+ 
+ Example 1: A business that sends a total of B authentication messages in a month to India is charged:
+ 
+ - List rate for the first A messages.
+ - Tier rate 1 for messages A+1 to B.
+ - Total charges for that month = Rate per tier 𝗑 messages in each tier.
+ 
+ Example 2: A business that starts to be charged our authentication-international rates on the 15th day of the month:
+ 
+ - Day 1 to 14 of that month: Volume tiers apply on the authentication rate.
+ - Day 15 onward of that month: Volume tiers apply on the authentication-international rate, with messages continuing to accrue in that month. For example, if a business has already reached the Tier 2, the business would be charged Tier 2&#039;s authentication-international rate:
+ 
+ Example 3: A business has 3 Messaging accounts sending authentication messages to India. For Messaging account A, it is still July 31 based on their timezone. For Messaging accounts B and C, it is already August 1 based on their timezone. For July, the business is already being charged Tier Rate 1.
+ 
+ - The business portfolio will be accruing toward tiers for both July (via Messaging account A) and August (via Messaging accounts B, C) for a period of time.
+ - The business can reach the next tier for July, via Messaging account A. If that happens, messages for the remainder of July for Messaging account A will be charged Tier Rate 2.
+ 
++
+ Example 4: A business has 3 Messaging accounts, integrated across 2 partners. Provider 1 sends the first B messages in a given month, and provider 2 starts sending messages as of when the business is in the 3rd tier. The business does not send enough messages that month to reach the next tier. What Meta charges each provider:
+ 
+ - Provider 1: List rate for A messages, then Tier Rate 1 from A+1 to B, and Tier Rate 2 for B+1 to C.
+ - Provider 2: Tier Rate 2 across all of their messages.
+ 
++
+ ### Tiering webhooks
+ 
+ Starting October 1, 2025, an [account_update](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhook with `event` set to `VOLUME_BASED_PRICING_TIER_UPDATE` will be triggered when your Messaging account reaches a new volume tier, in any market, in a given month. This complements our [pricing_analytics](https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics#pricing-analytics) endpoint, which will continue to provide intra-month tiering progress and tiering information for delivered messages.
+ 
++
+ Example webhook:
+ 
+ ```json
+ &#123;
+   &quot;object&quot;: &quot;whatsapp_business_account&quot;,
+   &quot;entry&quot;: [
+     &#123;
+       &quot;id&quot;: &quot;102290129340398&quot;,
+       &quot;time&quot;: 1743451903,
+       &quot;changes&quot;: [
+         &#123;
+           &quot;value&quot;: &#123;
+             &quot;volume_tier_info&quot;: &#123;
+                 &quot;tier_update_time&quot;: 1743451903,
+                 &quot;pricing_category&quot;: &quot;UTILITY&quot;,
+                 &quot;tier&quot;: &quot;25000001:50000000&quot;,
+                 &quot;effective_month&quot;: &quot;2025-11&quot;,
+                 &quot;region&quot;: &quot;India&quot;
+             &#125;,
+             &quot;event&quot;: &quot;VOLUME_BASED_PRICING_TIER_UPDATE&quot;
+           &#125;,
+           &quot;field&quot;: &quot;account_update&quot;
+         &#125;
+       ]
+     &#125;
+   ]
+ &#125;
+ ```
+ 
+ - `tier_update_time` tells when your Messaging account reached a higher volume tier (Unix timestamp).
+ - `pricing_category` tells you the template category (`UTILITY` or `AUTHENTICATION`) for which your new volume tier rate applies.
+ - `tier` tells you the new volume tier&#039;s lower and upper bounds.
+ - `effective_month` tells you the month in which your new volume tier rate is in effect.
+ - `region` tells you the WhatsApp user country/region for which your new volume tier rate applies.
+ 
++
+ Note that it&#039;s possible for multiple [account_update](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhooks to be triggered that describe the same tier switch event. In these cases, use the webhook with the smaller `tier_update_time` Unix timestamp as the official webhook.
+ 
+ ### Tiering analytics
+@@ -515,6 +526,7 @@ ### Customer service windows with multiple Messaging accounts
+ - Free utility template delivery within an open window applies to any Messaging account sending on that phone number.
+ - Handing a conversation between partners does not open a separate window, because the window follows the phone number rather than the Messaging account.
+ 
++
+ ### Utility template messages in response to users
+ 
+ **Warning:** Pricing updates for Meta Business Agent, service, and utility messages will launch on August 1, 2026 and October 1, 2026. [Learn more](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages).
+@@ -552,6 +564,7 @@ #### Free entry point windows with multiple Messaging accounts
+ - The Messaging account that funded the Click to WhatsApp ad does not get exclusive use of the window.
+ - If a different Messaging account responds to the WhatsApp user than the one that funded the ad, messages are still free while the window is open.
+ 
++
+ ## Other pricing topics
+ 
+ ### Marketing - Max-price feature for Marketing Messages API for WhatsApp
+diff --git a/pages/pricing__prepaid-billing.md b/pages/pricing__prepaid-billing.md
+index 48547ca..290a977 100644
+--- a/pages/pricing__prepaid-billing.md
++++ b/pages/pricing__prepaid-billing.md
+@@ -1,23 +1,24 @@
+ # Prepaid billing
+ 
+ 
+-
+ Prepaid billing lets you add funds to a Messaging account before you send messages, and have message charges drawn from that balance. It is an alternative to invoiced billing, where Meta bills you after the fact.
+ 
+ Prepaid billing is available in India, and it is chosen the first time a Messaging account sets up a payment method. Adding funds by UPI puts the account on prepaid billing; saving a card puts it on invoiced billing. Accounts already on invoiced billing are not moved to prepaid billing, and the choice cannot be changed afterwards — see [Availability](#availability).
+ 
+ **Warning:** Not to be confused with the WhatsApp [Payments API](https://developers.facebook.com/documentation/business-messaging/whatsapp/payments/payments-in/upi-intent), which lets your customers pay *you* inside a chat. Prepaid billing is what *you* pay Meta for messaging.
+ 
+ ## Availability
+ 
++
+ | Attribute | Value |
+ | --- | --- |
+ | Countries | India |
+ | Currency | INR |
+ | Funding method | UPI |
+ | Account types | Messaging accounts that have not yet set up a payment method |
+ | Not available for | Meta Business Agent accounts; accounts billed through a Solution Partner&#039;s line of credit; accounts outside India |
+ 
++
+ ## How it works
+ 
+ 1. **Add funds.** An admin on the account adds funds to the Messaging account in the [Billing Hub](https://business.facebook.com/billing_hub/accounts/), paying by UPI. The funds appear as Available funds on the account.

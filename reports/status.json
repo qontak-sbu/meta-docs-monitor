@@ -1,6 +1,6 @@
 {
-  "run_utc": "2026-12-11 00:15",
-  "run_wib": "2026-12-11 07:15",
+  "run_utc": "2026-12-11 22:11",
+  "run_wib": "2026-12-12 05:11",
   "baseline": false,
   "rules": [
     "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
@@ -16,7 +16,7 @@
   },
   "pages_checked": 8,
   "pages_failed": 0,
-  "pages_changed": 0,
+  "pages_changed": 4,
   "pages_new": 0,
   "removed_pages": [],
   "pages": [
@@ -28,11 +28,11 @@
       "ok": true,
       "error": null,
       "new_page": false,
-      "chars": 67894,
-      "sha256": "d0d794dee6b3f7914918bab565cea19a6adb60a4c5fe60de2f5b7c9c3ba3d53d",
+      "chars": 68297,
+      "sha256": "052c1bcd54160b39246de68f8fb36f02eebfd5b93d0a8836e09a092cc2115f8f",
       "sections": 59,
       "updated_date": null,
-      "changed": false,
+      "changed": true,
       "previous_chars": 67894,
       "previous_updated_date": null
     },
@@ -76,11 +76,11 @@
       "ok": true,
       "error": null,
       "new_page": false,
-      "chars": 18689,
-      "sha256": "a0709667f73984264d2dc905d5c3f60ab7949b25440bba91a8333a42557e6523",
+      "chars": 18690,
+      "sha256": "34516a43bb4f741b8a602693a0e0d035e7cb33305040dffc4add45523220c36f",
       "sections": 23,
       "updated_date": null,
-      "changed": false,
+      "changed": true,
       "previous_chars": 18689,
       "previous_updated_date": null
     },
@@ -108,11 +108,11 @@
       "ok": true,
       "error": null,
       "new_page": false,
-      "chars": 57766,
-      "sha256": "a25703d2f0c45873c286da3664871b17401dc4f29d086227819b6ffd1263022a",
+      "chars": 57779,
+      "sha256": "b6a19915f54653a8411fa49c88265b159635d237f3da29a31be6805e573e80aa",
       "sections": 46,
       "updated_date": null,
-      "changed": false,
+      "changed": true,
       "previous_chars": 57766,
       "previous_updated_date": null
     },
@@ -140,11 +140,11 @@
       "ok": true,
       "error": null,
       "new_page": false,
-      "chars": 12349,
-      "sha256": "0c0c769c6f37dd050e6bd6a5f6332614360277275479c27c4330e466d0c4fb0a",
+      "chars": 12350,
+      "sha256": "605d2fc443f4420ca7a764a4a2e30b5182e57f0da376be90eaebf7a8343d988f",
       "sections": 15,
       "updated_date": null,
-      "changed": false,
+      "changed": true,
       "previous_chars": 12349,
       "previous_updated_date": null
     }

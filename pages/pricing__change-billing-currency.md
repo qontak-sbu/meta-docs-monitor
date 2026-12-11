@@ -1,7 +1,6 @@
 # Change billing currency via API
 
 
-
 The Currency Migration API allows you to change the billing currency or payment method by creating a new Messaging account on the same WhatsApp account hierarchy and automatically migrating your message templates, along with any Flows those templates use. Your business phone numbers are not migrated — they belong to the WhatsApp account hierarchy, which does not change.
 
 &gt; **Important:** Only Flows used by your templates are migrated. Flows that are not used by any template are **not** migrated.
@@ -11,9 +10,11 @@ Use this API when you need to:
 - **Change currency**: Clone an existing Messaging account into a new Messaging account with a different currency, migrating templates and the Flows they use. This can make it easier for you to opt-in to be charged in a [newly-available currency](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#updates-to-rate-cards), like Mexican pesos (available as of January 1, 2026).
 - **Change payment method**: Move a Messaging account from one payment method to another while preserving assets.
 
+
 Under the new account model, a business can hold a separate Messaging account per billing currency on a single business phone number. When the access token you are sending with has messaging access to more than one Messaging account linked to a phone number, include `messaging_account_id` on your Messages API calls to name the Messaging account to bill. See [Managing messaging accounts](https://developers.facebook.com/documentation/business-messaging/whatsapp/account-model-evolution/messaging/).
 
 A full currency migration replaces the old Messaging account rather than keeping both accounts linked. It does not itself require `messaging_account_id`. If you already include this parameter, use the old Messaging account ID until migration completes, then switch to the new ID.
+
 
 ## Before you begin
 

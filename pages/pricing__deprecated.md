@@ -65,6 +65,7 @@ When several Messaging accounts send on the same business phone number, charges 
 - Volume tiers are calculated at the business portfolio level across all Messaging accounts the portfolio owns, not per phone number.
 - Solution Partners are charged only for messages sent through their own Messaging account. Messages sent by other partners on the same phone number do not appear on their invoice.
 
+
 ## Pricing calendar
 
 To better enable our customers to plan and prepare for pricing updates, the following pricing calendar applies for messaging and voice on the WhatsApp Business Platform:
@@ -112,6 +113,7 @@ These rate cards reflect our current rates and volume tiers, effective July 1, 2
 Rate cards effective October 1, 2026 - including service rates - are [**now published below**](#rate-cards-effective-october-1-2026) and will be moved to our ‘Rate cards and volume tiers’ section as of October 1, 2026.
 
 Rate updates below apply as of 12am by Messaging account timezone and encompass:
+
 
 1. Quarterly [updates to rates](#updates-to-rates-effective-october-1-2026), for marketing, utility and authentication messages. 
     - Additionally, as [announced May 27, 2026](#as-announced-may-27-2026) to provide not 1-month notice but 4-month notice: Moving 9 markets out of respective “Rest Of” pricing region (marked with * below) with a new authentication-international rate in each of the 9 newly-standalone markets.
@@ -328,11 +330,13 @@ Per-message rates in BRL are now published [below](#updates-to-rate-cards). Char
 
 As a reminder, eligible customers must ensure all Messaging accounts in their business portfolio are migrated to BRL by June 30, 2027 to avoid disruptions, since as of July 1, 2027 Meta will no longer deliver the messages of non-BRL Messaging accounts of eligible customers. To make this migration process easier and faster, use the [Currency Migration API](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency), which is available as of June 1, 2026.
 
+
 **India**
 
 Billing localization launched on January 1, 2026 for Solution Providers and directly-integrated businesses whose Sold-To country is India in [Billing Hub](https://business.facebook.com/billing_hub/legal_entities) (eligible customers). Learn more [here](https://www.facebook.com/business/help/2301408543603167).
 
 Eligible customers must ensure all Messaging accounts in their business portfolio are migrated to INR by December 31, 2026 to avoid disruptions, since as of January 1, 2027 Meta will no longer deliver the messages of non-INR Messaging accounts of eligible customers. To make this migration process easier and faster, use the [Currency Migration API](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/change-billing-currency), which is available as of June 1, 2026.
+
 
 ### Previous rate card updates
 
@@ -377,6 +381,7 @@ Eligible customers must ensure all Messaging accounts in their business portfoli
 - Effective October 1, 2024 – Updated [marketing conversation rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rates) in India, Saudi Arabia, the United Arab Emirates, and the United Kingdom.
 - Effective August 1, 2024 – Lowered [utility conversation rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#rates).
 
+
 ### Authentication-international rates
 
 Specific countries have an authentication-international rate. Our rate cards reflect these rates. See [Authentication-International rates](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/authentication-international-rates) to learn about these rates and if they apply to you.
@@ -409,11 +414,13 @@ You can unlock lower utility and authentication rates based on the number of mes
    - Utility templates delivered within a [free entry point window](#free-entry-point-windows).
 - **Volume tiers will be determined solely by Meta** — All insights data is approximate due to small variations in data processing. Undue reliance should not be placed on insights data.
 
+
 ### Key dynamics
 
 - **Tiers are market–category specific** — Volume tiers are aligned to our rate cards and differ by market (e.g., Brazil or Rest of Latin America) and category (utility, authentication).
 - **Rates are tier-specific** — When a business sends enough messages at a given market–category pair to reach the next tier, they unlock the rate of the next tier, specifically for messages in that tier. This rate applies across all of their Messaging accounts.
 - **Tiers reset monthly** — At the start of the next month (12am Messaging account timezone), message count resets to 0 and businesses begin to accrue messages toward that month.
+
 
 ### Volume tiers examples
 
@@ -437,14 +444,17 @@ Example 3: A business has 3 Messaging accounts sending authentication messages t
 - The business portfolio will be accruing toward tiers for both July (via Messaging account A) and August (via Messaging accounts B, C) for a period of time.
 - The business can reach the next tier for July, via Messaging account A. If that happens, messages for the remainder of July for Messaging account A will be charged Tier Rate 2.
 
+
 Example 4: A business has 3 Messaging accounts, integrated across 2 partners. Provider 1 sends the first B messages in a given month, and provider 2 starts sending messages as of when the business is in the 3rd tier. The business does not send enough messages that month to reach the next tier. What Meta charges each provider:
 
 - Provider 1: List rate for A messages, then Tier Rate 1 from A+1 to B, and Tier Rate 2 for B+1 to C.
 - Provider 2: Tier Rate 2 across all of their messages.
 
+
 ### Tiering webhooks
 
 Starting October 1, 2025, an [account_update](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhook with `event` set to `VOLUME_BASED_PRICING_TIER_UPDATE` will be triggered when your Messaging account reaches a new volume tier, in any market, in a given month. This complements our [pricing_analytics](https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics#pricing-analytics) endpoint, which will continue to provide intra-month tiering progress and tiering information for delivered messages.
+
 
 Example webhook:
 
@@ -481,6 +491,7 @@ Example webhook:
 - `effective_month` tells you the month in which your new volume tier rate is in effect.
 - `region` tells you the WhatsApp user country/region for which your new volume tier rate applies.
 
+
 Note that it&#039;s possible for multiple [account_update](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/account_update) webhooks to be triggered that describe the same tier switch event. In these cases, use the webhook with the smaller `tier_update_time` Unix timestamp as the official webhook.
 
 ### Tiering analytics
@@ -514,6 +525,7 @@ When several Messaging accounts send on the same business phone number, they all
 - Any Messaging account sending on that phone number can send free non-template messages while the window is open.
 - Free utility template delivery within an open window applies to any Messaging account sending on that phone number.
 - Handing a conversation between partners does not open a separate window, because the window follows the phone number rather than the Messaging account.
+
 
 ### Utility template messages in response to users
 
@@ -551,6 +563,7 @@ When several Messaging accounts send on the same business phone number, they all
 - Any Messaging account sending on that phone number can send free messages while the FEP window is open.
 - The Messaging account that funded the Click to WhatsApp ad does not get exclusive use of the window.
 - If a different Messaging account responds to the WhatsApp user than the one that funded the ad, messages are still free while the window is open.
+
 
 ## Other pricing topics
 

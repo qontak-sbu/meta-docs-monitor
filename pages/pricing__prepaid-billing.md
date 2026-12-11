@@ -1,7 +1,6 @@
 # Prepaid billing
 
 
-
 Prepaid billing lets you add funds to a Messaging account before you send messages, and have message charges drawn from that balance. It is an alternative to invoiced billing, where Meta bills you after the fact.
 
 Prepaid billing is available in India, and it is chosen the first time a Messaging account sets up a payment method. Adding funds by UPI puts the account on prepaid billing; saving a card puts it on invoiced billing. Accounts already on invoiced billing are not moved to prepaid billing, and the choice cannot be changed afterwards — see [Availability](#availability).
@@ -10,6 +9,7 @@ Prepaid billing is available in India, and it is chosen the first time a Messagi
 
 ## Availability
 
+
 | Attribute | Value |
 | --- | --- |
 | Countries | India |
@@ -17,6 +17,7 @@ Prepaid billing is available in India, and it is chosen the first time a Messagi
 | Funding method | UPI |
 | Account types | Messaging accounts that have not yet set up a payment method |
 | Not available for | Meta Business Agent accounts; accounts billed through a Solution Partner&#039;s line of credit; accounts outside India |
+
 
 ## How it works
 
