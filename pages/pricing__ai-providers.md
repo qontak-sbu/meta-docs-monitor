@@ -7,11 +7,14 @@
 This is specific to service messages (`&lt;PRICING_CATEGORY&gt;` : `service`) only. Meta [resumed charging](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#effective-october-1-2026) for these messages on a per-message basis as of October 1, 2026 for all businesses using the WhatsApp Business Platform. 
 
 ### Who this applies to
+**Warning:** If you believe your business meets the definition of an AI Provider, you can apply for access to the WhatsApp Business Platform in permitted markets at the rates outlined below by contacting us at wabp_aiprovider&#064;meta.com.  Please provide details of your Messaging account ID and include a link to a website or other source describing your business, so we can assess your eligibility.
+
 The pricing policy outlined on this page is specific to &quot;AI Providers&quot; using the WhatsApp Business Platform, as defined in our [Terms of Service](https://www.whatsapp.com/legal/business-solution-terms/) updated on January 15, 2026: Providers and developers of artificial intelligence or machine learning technologies, such as large language models, generative artificial intelligence platforms, general-purpose artificial intelligence assistants, or similar technologies who provide certain services on WhatsApp Business Platform.
 
 This does **NOT** change:
 - How or what Meta charges all other businesses using the WhatsApp Business Platform. Refer to our [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
 - The dynamics of the [customer service window](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#customer-service-windows); service messages can still only be sent in response to users, during an open 24-hour customer service window.
+
 
 ### Why Meta is charging
 *Specifically for third-party AI Providers:*
@@ -22,7 +25,8 @@ This does **NOT** change:
 
 ### What and where Meta will charge
 
-**Warning:** This was updated on October 15, 2026 to reflect an update for Türkiye as outlined below.
+**Warning:** This was updated on December 15, 2026 to reflect an update for the United Kingdom as outlined below.
+This was updated on October 15, 2026 to reflect an update for Türkiye as outlined below.
 
 This policy took effect February 16, 2026 and applies to markets as outlined below. Charges are for:
 * Each service message (`&lt;PRICING_CATEGORY&gt;` : `service`)
@@ -30,6 +34,9 @@ This policy took effect February 16, 2026 and applies to markets as outlined bel
 * To a user in a market where Meta is legally required to permit AI Providers to use the WhatsApp Business Platform
 
 #### Markets and effective dates
+
+Effective **December 15, 2026**
+- United Kingdom (+44) - AI Providers can send service messages to users in this market. Meta charges per the rates published below, as of December 17, 2026.
 
 Effective **October 15, 2026**
 - Türkiye (+90) - AI Providers can send service messages to users in this market. Meta does not charge for these messages.
@@ -82,7 +89,7 @@ Three examples: If a user in the respective market sends an AI Provider a prompt
 
 | Rates (CSV) | Rates (PDF) |
 | --- | --- |
-| AI Provider rates for service messages - CSV (updated Oct. 15, 2026) | AI Provider rates for service messages - PDF (updated Oct. 15, 2026) |
+| AI Provider rates for service messages - CSV (updated Dec. 15, 2026) | AI Provider rates for service messages - PDF (updated Dec. 15, 2026) |
 
 **Warning:** *These rates are specific to &quot;AI Providers&quot; using the WhatsApp Business Platform. These rates do NOT apply to any other businesses using the WhatsApp Business Platform. Refer to the [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) for more detail.*
 
