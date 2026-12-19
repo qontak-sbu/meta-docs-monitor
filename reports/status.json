@@ -1,6 +1,6 @@
 {
-  "run_utc": "2026-12-18 02:11",
-  "run_wib": "2026-12-18 09:11",
+  "run_utc": "2026-12-19 00:23",
+  "run_wib": "2026-12-19 07:23",
   "baseline": false,
   "rules": [
     "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
@@ -10,8 +10,8 @@
       "ok": true,
       "http_status": 200,
       "error": null,
-      "chars": 53180,
-      "pages_found": 332
+      "chars": 53417,
+      "pages_found": 333
     }
   },
   "pages_checked": 8,
