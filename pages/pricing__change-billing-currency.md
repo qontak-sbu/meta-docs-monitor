@@ -89,7 +89,7 @@ curl -X POST &quot;https://graph.facebook.com/&lt;API_VERSION&gt;/&lt;WHATSAPP_B
 &#125;
 ```
 
-The initiate and complete POST endpoints return `migration_id` as a JSON number. The check migration status GET endpoint returns the same identifier in `id` as a string of digits, so the example responses use different JSON types.
+The initiate and complete POST endpoints can return IDs as JSON numbers or as strings, so read IDs as either type. The check migration status GET endpoint returns the migration ID in `id` as a string of digits, so the example responses use different JSON types.
 
 ### Request parameters
 
@@ -190,6 +190,7 @@ After this step completes:
 - The new Messaging account becomes the active account for your existing phone numbers.
 - The old Messaging account can no longer send messages.
 - Continue referencing the old Messaging account for historical insights and analytics.
+- The migration subscribes only the app that started it to the new Messaging account, without an alternate callback. Subscribe any other apps with `POST /&lt;NEW_MESSAGING_ACCOUNT_ID&gt;/subscribed_apps`. For each app that uses an [alternate callback](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/override#set-messaging-account-alternate-callback), including the app that started the migration, call the same endpoint with `override_callback_uri` and `verify_token`.
 
 **Request syntax**
 
