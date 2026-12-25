@@ -1,6 +1,6 @@
 {
-  "run_utc": "2026-12-24 03:12",
-  "run_wib": "2026-12-24 10:12",
+  "run_utc": "2026-12-25 01:14",
+  "run_wib": "2026-12-25 08:14",
   "baseline": false,
   "rules": [
     "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
